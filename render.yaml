@@ -1,0 +1,69 @@
+
+services:
+  - type: web
+    name: doge-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn main:app --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.14
+      - key: API_KEY
+        sync: false
+      - key: API_SECRET
+        sync: false
+      - key: EXCHANGE
+        value: bingx
+      - key: MARKET_TYPE
+        value: swap
+      - key: LIVE_TRADING
+        value: false
+      - key: SYMBOL
+        value: DOGE/USDT
+      - key: LEVERAGE
+        value: 10
+      - key: SETUP_TOKEN
+        value: change-me-strong
+      - key: KEEPALIVE_TOKEN
+        value: keep-me
+      - key: KEEPALIVE_INTERVAL_SEC
+        value: 120
+      - key: INDICATORS_LOG_INTERVAL
+        value: 60
+      - key: POSITION_SIZE_PCT
+        value: 0.60
+      - key: MAX_NOTIONAL_PER_TRADE
+        value: 1500
+      - key: MAX_CONCURRENT_POSITIONS
+        value: 1
+      - key: COOLDOWN_SEC
+        value: 900
+      - key: BLOCK_SAME_DIR_MIN
+        value: 20
+      - key: RANGE_MIN_PCT
+        value: 0.4
+      - key: RSI_LONG_MAX
+        value: 48
+      - key: RSI_SHORT_MIN
+        value: 52
+      - key: ADX_TREND_MIN
+        value: 14
+      - key: ADX_STRONG
+        value: 25
+      - key: MIN_TP_PERCENT
+        value: 0.35
+      - key: ATR_WINDOW
+        value: 14
+      - key: ATR_MULT_TP
+        value: 1.6
+      - key: ATR_MULT_SL
+        value: 1.2
+      - key: TRAILING_ENABLE
+        value: false
+      - key: TRAILING_PERCENT
+        value: 0.3
+      - key: PORT
+        value: 8000
+    healthCheckPath: /healthz
+    autoDeploy: true
